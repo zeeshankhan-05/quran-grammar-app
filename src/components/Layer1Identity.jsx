@@ -1,18 +1,34 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { colors, fonts, typeColor, typeBgLight } from '../styles/tokens';
-import ConceptPill from './ConceptPill';
+import { POS_DEFINITIONS } from '../data/posDefinitions';
 
 /**
- * Layer1Identity — the first drill-down layer showing word identity:
- * large Arabic word, transliteration, root letters, POS chip, meaning,
- * and the button to open Layer 2.
+ * Layer1Identity — word identity layer.
+ *
+ * Shows: large Arabic word, transliteration, root letters (if any),
+ * POS badge + ⓘ info toggle, inline POS definition card, meaning,
+ * and the "Explore Morphology" CTA.
+ *
+ * State:
+ *  - infoOpen (boolean) — controls the inline POS card. Resets to false
+ *    whenever the word changes, so navigating to a different word always
+ *    starts collapsed.
  */
-export default function Layer1Identity({ word, isAdvanced, onOpenLayer2, onConceptTap }) {
+export default function Layer1Identity({ word, isAdvanced, onOpenLayer2 }) {
   const tc = typeColor(word.type);
+  const [infoOpen, setInfoOpen] = useState(false);
+
+  // Collapse the info card whenever the selected word changes
+  useEffect(() => {
+    setInfoOpen(false);
+  }, [word.id]);
+
+  // Look up the POS definition — may be undefined if posKey is not in the map
+  const posDef = word.posKey ? POS_DEFINITIONS[word.posKey] : null;
 
   return (
     <div>
-      {/* Word card — large Arabic + transliteration */}
+      {/* ── Word card: large Arabic + transliteration ─────────────────── */}
       <div
         style={{
           textAlign: 'center',
@@ -47,7 +63,7 @@ export default function Layer1Identity({ word, isAdvanced, onOpenLayer2, onConce
         </div>
       </div>
 
-      {/* Root letters box — shown if root exists */}
+      {/* ── Root letters box ──────────────────────────────────────────── */}
       {word.root && (
         <div
           style={{
@@ -95,8 +111,16 @@ export default function Layer1Identity({ word, isAdvanced, onOpenLayer2, onConce
         </div>
       )}
 
-      {/* POS chip */}
-      <div style={{ marginBottom: '14px' }}>
+      {/* ── POS badge row + ⓘ button ──────────────────────────────────── */}
+      <div
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: '8px',
+          marginBottom: infoOpen ? '10px' : '14px',
+        }}
+      >
+        {/* POS badge */}
         <span
           style={{
             display: 'inline-block',
@@ -113,9 +137,162 @@ export default function Layer1Identity({ word, isAdvanced, onOpenLayer2, onConce
         >
           {word.type}
         </span>
+
+        {/* ⓘ info toggle — only shown when a POS definition exists */}
+        {posDef && (
+          <button
+            onClick={() => setInfoOpen((prev) => !prev)}
+            title={infoOpen ? 'Hide definition' : 'What is this?'}
+            aria-expanded={infoOpen}
+            aria-label={`${infoOpen ? 'Hide' : 'Show'} definition for ${word.type}`}
+            style={{
+              background: 'none',
+              border: 'none',
+              padding: '0 2px',
+              cursor: 'pointer',
+              fontSize: '16px',
+              color: infoOpen ? tc : colors.goldMuted,
+              lineHeight: 1,
+              transition: 'color 0.15s ease',
+              // Slight scale animation on active press
+              transform: 'translateY(-1px)',
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.color = tc;
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.color = infoOpen ? tc : colors.goldMuted;
+            }}
+          >
+            ⓘ
+          </button>
+        )}
       </div>
 
-      {/* Meaning */}
+      {/* ── Inline POS definition card ────────────────────────────────── */}
+      {infoOpen && posDef && (
+        <div
+          style={{
+            marginBottom: '14px',
+            padding: '14px 16px',
+            background: colors.parchmentLight,
+            borderRadius: '10px',
+            border: `1.5px solid ${tc}`,
+            // Subtle left accent stripe in the POS colour
+            borderLeft: `4px solid ${tc}`,
+            // Animate in with a simple fade — React renders it into flow
+            animation: 'none',
+          }}
+        >
+          {/* Heading: Arabic name + English name */}
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'baseline',
+              gap: '10px',
+              flexWrap: 'wrap',
+              marginBottom: '10px',
+            }}
+          >
+            <span
+              style={{
+                fontFamily: fonts.arabic,
+                fontSize: '20px',
+                color: tc,
+                direction: 'rtl',
+                fontWeight: 700,
+                lineHeight: 1.3,
+              }}
+            >
+              {posDef.name}
+            </span>
+            <span
+              style={{
+                fontFamily: fonts.ui,
+                fontSize: '14px',
+                color: tc,
+                fontWeight: 600,
+                opacity: 0.85,
+              }}
+            >
+              {posDef.nameEn}
+            </span>
+          </div>
+
+          {/* Definition body */}
+          <p
+            style={{
+              fontFamily: fonts.ui,
+              fontSize: '14px',
+              color: colors.ink,
+              lineHeight: 1.7,
+              margin: '0 0 12px',
+            }}
+          >
+            {posDef.definition}
+          </p>
+
+          {/* Example chips */}
+          {posDef.examples && posDef.examples.length > 0 && (
+            <div>
+              <div
+                style={{
+                  fontFamily: fonts.ui,
+                  fontSize: '11px',
+                  fontVariant: 'small-caps',
+                  color: colors.goldMuted,
+                  letterSpacing: '0.8px',
+                  fontWeight: 700,
+                  marginBottom: '6px',
+                }}
+              >
+                Examples
+              </div>
+              <div
+                style={{
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  gap: '8px',
+                }}
+              >
+                {posDef.examples.map((ex, i) => (
+                  <span
+                    key={i}
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'baseline',
+                      gap: '6px',
+                      padding: '4px 12px',
+                      background: typeBgLight(word.type),
+                      border: `1px solid ${tc}`,
+                      borderRadius: '20px',
+                      fontFamily: fonts.arabic,
+                      fontSize: '15px',
+                      color: colors.ink,
+                      direction: 'rtl',
+                    }}
+                  >
+                    {ex.arabic}
+                    <span
+                      style={{
+                        fontFamily: fonts.ui,
+                        fontSize: '11px',
+                        color: colors.goldMuted,
+                        direction: 'ltr',
+                        fontStyle: 'italic',
+                      }}
+                    >
+                      {ex.gloss}
+                    </span>
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* ── Meaning ───────────────────────────────────────────────────── */}
       <div
         style={{
           fontFamily: fonts.ui,
@@ -129,40 +306,7 @@ export default function Layer1Identity({ word, isAdvanced, onOpenLayer2, onConce
         "{word.translation}"
       </div>
 
-      {/* Beginner mode tip */}
-      {!isAdvanced && (
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'flex-start',
-            gap: '8px',
-            padding: '10px 14px',
-            background: 'rgba(201,168,76,0.08)',
-            borderRadius: '8px',
-            borderLeft: `3px solid ${colors.gold}`,
-            marginBottom: '16px',
-          }}
-        >
-          <span style={{ fontSize: '16px' }}>💡</span>
-          <span
-            style={{
-              fontFamily: fonts.ui,
-              fontSize: '13px',
-              color: colors.goldMuted,
-              fontStyle: 'italic',
-              lineHeight: 1.5,
-            }}
-          >
-            Tap any{' '}
-            <span style={{ color: colors.gold, fontWeight: 600 }}>
-              gold Arabic term
-            </span>{' '}
-            to learn what it means
-          </span>
-        </div>
-      )}
-
-      {/* Explore Morphology button */}
+      {/* ── Explore Morphology CTA ───────────────────────────────────── */}
       <button
         onClick={onOpenLayer2}
         style={{

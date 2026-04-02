@@ -7,8 +7,61 @@
     <title>Quranic Grammar Explorer — Al-Baqarah 2:26</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📖</text></svg>" />
     <style>
-      @import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap');
-    </style>
+    @import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap');
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      /* Use dynamic viewport height so mobile browser chrome doesn't clip content */
+      height: 100%;
+    }
+
+    #root {
+      height: 100%;
+    }
+
+    /* Custom scrollbar — parchment-themed, for WebKit browsers */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(201, 168, 76, 0.35);
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(201, 168, 76, 0.6);
+    }
+
+    /* Prevent horizontal overflow on small screens */
+    body {
+      overflow-x: hidden;
+    }
+
+    /* Smooth scrolling */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Remove default button styles for cleaner baseline */
+    button {
+      -webkit-appearance: none;
+      appearance: none;
+      outline: none;
+    }
+    button:focus-visible {
+      outline: 2px solid rgba(201, 168, 76, 0.7);
+      outline-offset: 2px;
+    }
+  </style>
   </head>
   <body>
     <div id="root"></div>

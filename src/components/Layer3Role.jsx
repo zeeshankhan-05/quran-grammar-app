@@ -1,13 +1,15 @@
 import React from 'react';
 import { colors, fonts, typeColor } from '../styles/tokens';
-import ConceptPill from './ConceptPill';
 
 /**
  * Layer3Role — syntactic role information.
  * Shows the sentence role, connected word, sentence type,
  * optional beginner explanation, and the button to show the full tree.
+ *
+ * ConceptPill removed — the Arabic role name is now rendered as
+ * plain styled text next to the English role label.
  */
-export default function Layer3Role({ word, isAdvanced, onOpenLayer4, onConceptTap }) {
+export default function Layer3Role({ word, isAdvanced, onOpenLayer4 }) {
   const { layer3 } = word;
   const tc = typeColor(word.type);
 
@@ -23,7 +25,7 @@ export default function Layer3Role({ word, isAdvanced, onOpenLayer4, onConceptTa
           marginBottom: '16px',
         }}
       >
-        {/* Arabic role pill + English role name */}
+        {/* Arabic role name + English role label */}
         <div
           style={{
             display: 'flex',
@@ -33,11 +35,18 @@ export default function Layer3Role({ word, isAdvanced, onOpenLayer4, onConceptTa
             marginBottom: '12px',
           }}
         >
-          <ConceptPill
-            arabic={layer3.roleArabic}
-            isAdvanced={isAdvanced}
-            onTap={onConceptTap}
-          />
+          {/* Arabic role — plain text, no pill */}
+          <span
+            style={{
+              fontFamily: fonts.arabic,
+              fontSize: '18px',
+              color: tc,
+              direction: 'rtl',
+              fontWeight: 700,
+            }}
+          >
+            {layer3.roleArabic}
+          </span>
           <span
             style={{
               fontFamily: fonts.ui,
@@ -67,6 +76,7 @@ export default function Layer3Role({ word, isAdvanced, onOpenLayer4, onConceptTa
               color: colors.gold,
               letterSpacing: '0.8px',
               fontWeight: 700,
+              flexShrink: 0,
             }}
           >
             Connected to
@@ -99,6 +109,7 @@ export default function Layer3Role({ word, isAdvanced, onOpenLayer4, onConceptTa
               color: colors.gold,
               letterSpacing: '0.8px',
               fontWeight: 700,
+              flexShrink: 0,
             }}
           >
             Sentence

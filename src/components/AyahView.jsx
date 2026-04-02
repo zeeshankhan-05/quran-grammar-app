@@ -5,7 +5,7 @@ import { colors, fonts, typeColor, typeBgLight } from '../styles/tokens';
  * AyahView — left panel showing the Arabic ayah text as tappable word chips,
  * translation, color-coded legend, and scrollable word list.
  */
-export default function AyahView({ ayahMeta, words, selectedWordId, onSelectWord }) {
+export default function AyahView({ ayahMeta, words, selectedWordId, onSelectWord, isMobile }) {
   const legendItems = [
     { type: 'verb', label: 'Verb' },
     { type: 'noun', label: 'Noun' },
@@ -15,9 +15,9 @@ export default function AyahView({ ayahMeta, words, selectedWordId, onSelectWord
   return (
     <div
       style={{
-        height: '100%',
-        overflowY: 'auto',
-        padding: '0 24px 24px',
+        // Mobile: natural height, document-level scroll
+        // Desktop: the parent panel handles overflow
+        padding: isMobile ? '0 16px 24px' : '0 24px 24px',
       }}
     >
       {/* Decorative gold gradient rule */}
@@ -112,9 +112,10 @@ export default function AyahView({ ayahMeta, words, selectedWordId, onSelectWord
               style={{
                 position: 'relative',
                 display: 'inline-block',
-                padding: '8px 14px 12px',
+                padding: isMobile ? '6px 10px 10px' : '8px 14px 12px',
                 fontFamily: fonts.arabic,
-                fontSize: '26px',
+                // Slightly smaller on mobile so all 9 words fit in fewer rows
+                fontSize: isMobile ? '20px' : '26px',
                 color: colors.ink,
                 background: isSelected ? colors.goldLight : 'transparent',
                 border: `2px solid ${isSelected ? colors.gold : tc}`,
@@ -161,20 +162,44 @@ export default function AyahView({ ayahMeta, words, selectedWordId, onSelectWord
         })}
       </div>
 
-      {/* English translation */}
+      {/* ── Nusrat's translation — Urdu above, English below ─────────── */}
       <div
         style={{
-          fontFamily: fonts.ui,
-          fontSize: '16px',
-          color: colors.goldMuted,
-          fontStyle: 'italic',
-          lineHeight: 1.6,
           marginBottom: '20px',
-          textAlign: 'center',
           padding: '0 8px',
+          textAlign: 'center',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '6px',
         }}
       >
-        "{ayahMeta.translation}"
+        {/* Urdu translation */}
+        <div
+          style={{
+            fontFamily: fonts.arabic,   // Amiri covers Urdu Nastaliq glyphs
+            fontSize: '17px',
+            color: colors.ink,
+            lineHeight: 1.9,            // Urdu needs extra leading for diacritics
+            direction: 'rtl',
+            fontStyle: 'normal',
+          }}
+        >
+          {ayahMeta.translationUrdu}
+        </div>
+
+        {/* English translation */}
+        <div
+          style={{
+            fontFamily: fonts.ui,       // EB Garamond
+            fontSize: '15px',
+            color: colors.goldMuted,
+            fontStyle: 'italic',
+            lineHeight: 1.6,
+            direction: 'ltr',
+          }}
+        >
+          "{ayahMeta.translationEn}"
+        </div>
       </div>
 
       {/* Color-coded legend */}
