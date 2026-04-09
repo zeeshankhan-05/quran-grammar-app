@@ -38,11 +38,11 @@ export const words = [
     translation: 'Indeed / Verily',
     posKey: 'particle_emphasis',
     layer2: {
-      particleType: 'حرف توكيد ونصب',
+      particleType: 'Accusative Particle of Emphasis (حرف توكيد ونصب)',
       particleEffect:
-        'puts its noun in accusative (اسم إنَّ) and its predicate in nominative (خبر إنَّ)',
+        'Puts its noun (اسم إنَّ) in accusative case and its predicate (خبر إنَّ) in nominative case',
       particleFunction:
-        'emphatic assertion — affirms the truth of the following nominal sentence',
+        'Emphatic assertion — affirms the truth of the following nominal sentence',
     },
     layer3: {
       role: 'Particle of Emphasis',
@@ -93,9 +93,9 @@ export const words = [
     translation: 'not',
     posKey: 'particle_negation',
     layer2: {
-      particleType: 'لا نافية',
-      particleEffect: 'negates the following imperfect verb, no case change',
-      particleFunction: 'negation of the verbal sentence',
+      particleType: 'Particle of Negation (لا نافية)',
+      particleEffect: 'Negates the following imperfect verb — no case change on the verb',
+      particleFunction: "Negates the verbal sentence: 'does not shy away'",
     },
     layer3: {
       role: 'Negation Particle',
@@ -149,10 +149,10 @@ export const words = [
     translation: 'to / that (infinitive)',
     posKey: 'particle_masdari',
     layer2: {
-      particleType: 'حرف مصدر ونصب',
-      particleEffect: 'puts following verb in subjunctive / منصوب',
+      particleType: 'Infinitive Accusative Particle (حرف مصدر ونصب)',
+      particleEffect: 'Puts the following verb in subjunctive mood (منصوب)',
       particleFunction:
-        'forms a مصدر مؤول (verbal noun phrase) that acts as direct object of يَسْتَحْيِي',
+        'Forms a verbal noun phrase (مصدر مؤول) that acts as the direct object of يَسْتَحْيِي',
     },
     layer3: {
       role: 'Masdar Particle',
@@ -237,11 +237,9 @@ export const words = [
     translation: '(emphatic connector)',
     posKey: 'particle_connective',
     layer2: {
-      particleType: 'حرف توكيد — صلة زائدة',
-      particleEffect:
-        'adds emphasis, allows بَعُوضَةً to follow as بدل; no case change on surrounding words',
-      particleFunction:
-        'non-operative connector that links مثلًا to بَعُوضَةً as its appositive substitute',
+      particleType: 'Particle of Emphasis — Connective (صلة زائدة)',
+      particleEffect: 'Non-operative — does not change the case of any surrounding word',
+      particleFunction: 'Adds rhetorical emphasis; connects مثلًا to what follows',
     },
     layer3: {
       role: 'Connective Emphatic Particle',
