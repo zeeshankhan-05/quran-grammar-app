@@ -176,12 +176,12 @@ export default function AyahView({ ayahMeta, words, selectedWordId, onSelectWord
         {/* Urdu translation */}
         <div
           style={{
-            fontFamily: fonts.arabic,   // Amiri covers Urdu Nastaliq glyphs
-            fontSize: '17px',
+            fontFamily: "'Amiri', serif",
+            fontSize: '16px',
             color: colors.ink,
-            lineHeight: 1.9,            // Urdu needs extra leading for diacritics
+            lineHeight: 1.9,
             direction: 'rtl',
-            fontStyle: 'normal',
+            textAlign: 'right',
           }}
         >
           {ayahMeta.translationUrdu}
@@ -190,15 +190,15 @@ export default function AyahView({ ayahMeta, words, selectedWordId, onSelectWord
         {/* English translation */}
         <div
           style={{
-            fontFamily: fonts.ui,       // EB Garamond
-            fontSize: '15px',
+            fontFamily: "'EB Garamond', serif",
+            fontSize: '14px',
             color: colors.goldMuted,
             fontStyle: 'italic',
             lineHeight: 1.6,
             direction: 'ltr',
           }}
         >
-          "{ayahMeta.translationEn}"
+          {ayahMeta.translationEn}
         </div>
       </div>
 
