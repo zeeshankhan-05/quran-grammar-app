@@ -62,7 +62,7 @@ export const words = [
     type: 'noun',
     root: 'ا ل ه',
     translation: 'Allah',
-    posKey: 'noun_proper',
+    posKey: 'noun_majestic',
     layer2: {
       type: 'Proper Noun — Majestic',
       typeArabic: 'لفظ الجلالة',
@@ -259,7 +259,7 @@ export const words = [
     type: 'noun',
     root: 'ب ع ض',
     translation: 'a mosquito',
-    posKey: 'noun_indefinite',
+    posKey: 'noun_indefinite_fem',
     plural: 'بَعُوض',
     layer2: {
       type: 'Indefinite Feminine Singular Noun',

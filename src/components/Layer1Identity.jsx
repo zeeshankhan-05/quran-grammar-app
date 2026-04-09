@@ -142,26 +142,14 @@ export default function Layer1Identity({ word, isAdvanced, onOpenLayer2 }) {
         {posDef && (
           <button
             onClick={() => setInfoOpen((prev) => !prev)}
-            title={infoOpen ? 'Hide definition' : 'What is this?'}
-            aria-expanded={infoOpen}
-            aria-label={`${infoOpen ? 'Hide' : 'Show'} definition for ${word.type}`}
             style={{
               background: 'none',
               border: 'none',
-              padding: '0 2px',
+              padding: '0 0 0 6px',
               cursor: 'pointer',
-              fontSize: '16px',
-              color: infoOpen ? tc : colors.goldMuted,
+              fontSize: '13px',
+              color: tc,
               lineHeight: 1,
-              transition: 'color 0.15s ease',
-              // Slight scale animation on active press
-              transform: 'translateY(-1px)',
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.color = tc;
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.color = infoOpen ? tc : colors.goldMuted;
             }}
           >
             ⓘ
@@ -173,49 +161,44 @@ export default function Layer1Identity({ word, isAdvanced, onOpenLayer2 }) {
       {infoOpen && posDef && (
         <div
           style={{
+            marginTop: '8px',
             marginBottom: '14px',
-            padding: '14px 16px',
+            padding: '10px 12px',
             background: colors.parchmentLight,
-            borderRadius: '10px',
-            border: `1.5px solid ${tc}`,
-            // Subtle left accent stripe in the POS colour
-            borderLeft: `4px solid ${tc}`,
-            // Animate in with a simple fade — React renders it into flow
-            animation: 'none',
+            borderRadius: '6px',
+            border: `1px solid rgba(${word.type === 'verb' ? '45,106,79' : word.type === 'noun' ? '27,79,114' : '212,134,11'},0.3)`,
+            fontFamily: fonts.ui,
           }}
         >
-          {/* Heading: Arabic name + English name */}
+          {/* Heading: English name + Arabic name */}
           <div
             style={{
               display: 'flex',
               alignItems: 'baseline',
-              gap: '10px',
+              gap: '8px',
               flexWrap: 'wrap',
-              marginBottom: '10px',
+              marginBottom: '6px',
             }}
           >
             <span
               style={{
-                fontFamily: fonts.arabic,
-                fontSize: '20px',
-                color: tc,
-                direction: 'rtl',
-                fontWeight: 700,
-                lineHeight: 1.3,
-              }}
-            >
-              {posDef.name}
-            </span>
-            <span
-              style={{
                 fontFamily: fonts.ui,
-                fontSize: '14px',
+                fontSize: '13px',
                 color: tc,
-                fontWeight: 600,
-                opacity: 0.85,
+                fontWeight: 500,
               }}
             >
               {posDef.nameEn}
+            </span>
+            <span
+              style={{
+                fontFamily: fonts.arabic,
+                fontSize: '14px',
+                color: tc,
+                direction: 'rtl',
+              }}
+            >
+              {posDef.name}
             </span>
           </div>
 
@@ -223,10 +206,10 @@ export default function Layer1Identity({ word, isAdvanced, onOpenLayer2 }) {
           <p
             style={{
               fontFamily: fonts.ui,
-              fontSize: '14px',
-              color: colors.ink,
-              lineHeight: 1.7,
-              margin: '0 0 12px',
+              fontSize: '13px',
+              color: colors.goldMuted,
+              lineHeight: 1.6,
+              margin: '0 0 8px',
             }}
           >
             {posDef.definition}
@@ -234,59 +217,39 @@ export default function Layer1Identity({ word, isAdvanced, onOpenLayer2 }) {
 
           {/* Example chips */}
           {posDef.examples && posDef.examples.length > 0 && (
-            <div>
-              <div
-                style={{
-                  fontFamily: fonts.ui,
-                  fontSize: '11px',
-                  fontVariant: 'small-caps',
-                  color: colors.goldMuted,
-                  letterSpacing: '0.8px',
-                  fontWeight: 700,
-                  marginBottom: '6px',
-                }}
-              >
-                Examples
-              </div>
-              <div
-                style={{
-                  display: 'flex',
-                  flexWrap: 'wrap',
-                  gap: '8px',
-                }}
-              >
-                {posDef.examples.map((ex, i) => (
+            <div
+              style={{
+                display: 'flex',
+                flexWrap: 'wrap',
+                gap: '6px',
+              }}
+            >
+              {posDef.examples.map((ex, i) => (
+                <span
+                  key={i}
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'baseline',
+                    gap: '4px',
+                    fontFamily: fonts.arabic,
+                    fontSize: '13px',
+                    color: colors.ink,
+                    direction: 'rtl',
+                  }}
+                >
+                  {ex.arabic}
                   <span
-                    key={i}
                     style={{
-                      display: 'inline-flex',
-                      alignItems: 'baseline',
-                      gap: '6px',
-                      padding: '4px 12px',
-                      background: typeBgLight(word.type),
-                      border: `1px solid ${tc}`,
-                      borderRadius: '20px',
-                      fontFamily: fonts.arabic,
-                      fontSize: '15px',
-                      color: colors.ink,
-                      direction: 'rtl',
+                      fontFamily: fonts.ui,
+                      fontSize: '12px',
+                      color: colors.goldMuted,
+                      direction: 'ltr',
                     }}
                   >
-                    {ex.arabic}
-                    <span
-                      style={{
-                        fontFamily: fonts.ui,
-                        fontSize: '11px',
-                        color: colors.goldMuted,
-                        direction: 'ltr',
-                        fontStyle: 'italic',
-                      }}
-                    >
-                      {ex.gloss}
-                    </span>
+                    — {ex.gloss}
                   </span>
-                ))}
-              </div>
+                </span>
+              ))}
             </div>
           )}
         </div>

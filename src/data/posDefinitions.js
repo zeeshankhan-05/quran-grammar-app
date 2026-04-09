@@ -10,19 +10,25 @@
  */
 
 export const POS_DEFINITIONS = {
-
-  // ── Verbs ───────────────────────────────────────────────────────────────
-
   verb_imperfect: {
     name: 'فعل مضارع',
     nameEn: 'Imperfect Verb',
     definition:
-      'The imperfect tense covers present and future actions, beginning with one of the four prefix letters أ ن ي ت. ' +
-      'It expresses ongoing, habitual, or future action. ' +
-      'Its ending (إعراب) changes with mood: indicative (مرفوع), subjunctive (منصوب), or jussive (مجزوم).',
+      'Expresses an ongoing, habitual, or future action. Can appear in indicative (مرفوع), subjunctive (منصوب), or jussive (مجزوم) mood depending on the particle before it.',
     examples: [
-      { arabic: 'يَضْرِبُ', gloss: 'he strikes (indicative)' },
-      { arabic: 'يَضْرِبَ', gloss: 'he strikes (subjunctive, after أَن)' },
+      { arabic: 'يَضْرِبُ', gloss: 'he strikes' },
+      { arabic: 'يَذْهَبُ', gloss: 'he goes' },
+    ],
+  },
+
+  verb_imperfect_formX: {
+    name: 'فعل مضارع — باب استفعال',
+    nameEn: 'Imperfect Verb (Form X)',
+    definition:
+      'Form X (استفعال) typically carries the meaning of seeking, requesting, or considering something. The imperfect form expresses this as an ongoing action.',
+    examples: [
+      { arabic: 'يَسْتَحْيِي', gloss: 'he shies away / considers shameful' },
+      { arabic: 'يَسْتَغْفِرُ', gloss: 'he seeks forgiveness' },
     ],
   },
 
@@ -30,118 +36,72 @@ export const POS_DEFINITIONS = {
     name: 'فعل ماضي',
     nameEn: 'Perfect Verb',
     definition:
-      'The perfect tense expresses a completed, past action. ' +
-      'In its default 3rd person masculine singular form it ends in فتحة. ' +
-      'It does not change for case (إعراب) — only for person, gender, and number.',
+      'Expresses a completed past action. The default 3rd person masculine singular form ends in a fatha. It does not change for mood.',
     examples: [
       { arabic: 'ضَرَبَ', gloss: 'he struck' },
-      { arabic: 'كَتَبَ', gloss: 'he wrote' },
+      { arabic: 'ذَهَبَ', gloss: 'he went' },
     ],
   },
 
-  verb_imperfect_formX: {
-    name: 'فعل مضارع — باب استفعال',
-    nameEn: 'Imperfect Verb — Form X',
+  noun_majestic: {
+    name: 'لفظ الجلالة',
+    nameEn: 'Majestic Noun (Allah)',
     definition:
-      'Form X (استفعال) is built on the pattern اسْتَفْعَلَ — يَسْتَفْعِلُ. ' +
-      'It typically carries the meaning of seeking, requesting, or deeming something to be the case. ' +
-      'It is one of the derived verb forms (أوزان) that add nuance beyond the base root.',
-    examples: [
-      { arabic: 'يَسْتَحْيِي', gloss: 'he shies away / considers shameful' },
-      { arabic: 'يَسْتَغْفِرُ', gloss: 'he seeks forgiveness' },
-    ],
-  },
-
-  // ── Nouns ───────────────────────────────────────────────────────────────
-
-  noun_proper: {
-    name: 'اسم علم',
-    nameEn: 'Proper Noun',
-    definition:
-      'A proper noun names a specific, unique entity — a person, place, or divine name. ' +
-      'It is always definite (معرفة) by nature, even without the ال article. ' +
-      'It is fully declined for case (nominative, accusative, genitive) like other nouns.',
-    examples: [
-      { arabic: 'اللَّهُ', gloss: 'Allah' },
-      { arabic: 'مُحَمَّدٌ', gloss: 'Muhammad' },
-    ],
-  },
-
-  noun_definite: {
-    name: 'اسم معرفة',
-    nameEn: 'Definite Noun',
-    definition:
-      'A definite noun refers to something already known or specific. ' +
-      'It is made definite either by the definite article ال, by belonging to an إضافة (possessive) construction, or by being a proper noun or pronoun. ' +
-      'Definite nouns do not take tanwīn (nunation).',
-    examples: [
-      { arabic: 'الْكِتَابُ', gloss: 'the book' },
-      { arabic: 'كِتَابُ اللَّهِ', gloss: 'the book of Allah (إضافة)' },
-    ],
+      'The proper name of God in Arabic. It is always definite, always masculine singular, and grammatically functions as a regular noun (subject, object, etc.).',
+    examples: [{ arabic: 'اللَّهُ', gloss: 'Allah' }],
   },
 
   noun_indefinite: {
     name: 'اسم نكرة',
     nameEn: 'Indefinite Noun',
     definition:
-      'An indefinite noun refers to an unspecified entity — equivalent to "a" or "an" in English. ' +
-      'It is marked by tanwīn (nunation: ً ٍ ٌ) and does not carry the ال article. ' +
-      'Tanwīn also indicates the grammatical case: ٌ = nominative, ً = accusative, ٍ = genitive.',
+      "A noun with no specific referent. Marked by tanwin (double vowel ending: ً ٍ ٌ) and no ال prefix. Corresponds roughly to 'a' or 'an' in English.",
     examples: [
-      { arabic: 'مَثَلٌ', gloss: 'an example (nominative)' },
-      { arabic: 'بَعُوضَةً', gloss: 'a mosquito (accusative)' },
+      { arabic: 'مَثَلٌ', gloss: 'an example' },
+      { arabic: 'كِتَابٌ', gloss: 'a book' },
     ],
   },
 
-  // ── Particles ───────────────────────────────────────────────────────────
-
-  particle_masdari: {
-    name: 'حرف مصدر ونصب',
-    nameEn: 'Maṣdar Particle',
+  noun_indefinite_fem: {
+    name: 'اسم نكرة مؤنث',
+    nameEn: 'Indefinite Noun (Feminine)',
     definition:
-      'This particle takes the verb that follows it and converts the combined unit into a verbal noun phrase (مصدر مؤول). ' +
-      'It also puts the following verb into the subjunctive mood (منصوب). ' +
-      'The resulting مصدر مؤول functions as a noun in the sentence — typically as subject or object.',
+      'An indefinite noun of feminine gender, typically marked by the tā marbūṭa (ة) ending. Takes tanwin in the indefinite.',
     examples: [
-      { arabic: 'أَن', gloss: 'that / to (infinitive)' },
+      { arabic: 'بَعُوضَةٌ', gloss: 'a mosquito' },
+      { arabic: 'مَدْرَسَةٌ', gloss: 'a school' },
     ],
   },
 
   particle_emphasis: {
     name: 'حرف توكيد ونصب',
-    nameEn: 'Emphatic Particle',
+    nameEn: 'Particle of Emphasis',
     definition:
-      'This particle introduces a nominal sentence with strong emphasis, similar to "indeed" or "verily". ' +
-      'It puts its subject (اسم إنَّ) in the accusative case (منصوب) and its predicate (خبر إنَّ) in the nominative (مرفوع). ' +
-      'It belongs to the group called الحروف المشبهة بالفعل — particles that behave like verbs in their effect on the sentence.',
-    examples: [
-      { arabic: 'إِنَّ', gloss: 'indeed / verily' },
-      { arabic: 'أَنَّ', gloss: 'that (reported speech)' },
-    ],
+      'Places its subject noun in the accusative case (اسم إنَّ) and its predicate in the nominative (خبر إنَّ). Asserts the truth of the following statement emphatically.',
+    examples: [{ arabic: 'إِنَّ', gloss: 'Indeed / Verily' }],
   },
 
   particle_negation: {
-    name: 'حرف نافية',
-    nameEn: 'Negation Particle',
+    name: 'لا نافية',
+    nameEn: 'Particle of Negation',
     definition:
-      'A negation particle negates the word or clause that follows it. ' +
-      'لَا negates imperfect verbs without changing their case; مَا negates perfect verbs or nominal sentences. ' +
-      'Neither particle itself carries any case ending — it is مبني (indeclinable).',
-    examples: [
-      { arabic: 'لَا', gloss: 'not (negates imperfect verb)' },
-      { arabic: 'مَا', gloss: 'not / what (negates perfect or nominal)' },
-    ],
+      'Negates an imperfect verb when placed directly before it. Does not change the verb\'s case. The negation applies only to the immediately following verbal clause.',
+    examples: [{ arabic: 'لَا', gloss: 'not / does not' }],
+  },
+
+  particle_masdari: {
+    name: 'حرف مصدر ونصب',
+    nameEn: 'Infinitive Accusative Particle',
+    definition:
+      'When placed before an imperfect verb, it puts that verb in the subjunctive (منصوب) and converts the verb phrase into a verbal noun (مصدر مؤول) that can function as a subject or object.',
+    examples: [{ arabic: 'أَن', gloss: 'to / that (infinitive)' }],
   },
 
   particle_connective: {
-    name: 'حرف توكيد — صلة زائدة',
-    nameEn: 'Emphatic Connective Particle',
+    name: 'صلة زائدة',
+    nameEn: 'Connective Emphasis Particle',
     definition:
-      'A particle inserted for emphasis that has no grammatical effect on the words around it (لا محل له من الإعراب). ' +
-      'It is called زائدة (extra/expletive) because removing it does not change the syntactic structure. ' +
-      'Its function is purely rhetorical: to add weight and connect the following word smoothly.',
-    examples: [
-      { arabic: 'مَّا', gloss: 'emphatic connector (after مثلًا)' },
-    ],
+      'A non-operative particle that adds rhetorical weight or connects a preceding noun to what follows. It does not change the case of any word around it.',
+    examples: [{ arabic: 'مَّا', gloss: 'emphatic connector' }],
   },
 };
